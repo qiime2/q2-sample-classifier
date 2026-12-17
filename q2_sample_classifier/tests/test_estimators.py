@@ -11,6 +11,7 @@ import pandas.testing as pdt
 import biom
 import shutil
 import json
+import math
 import numpy as np
 from sklearn.metrics import mean_squared_error, accuracy_score
 from sklearn.ensemble import AdaBoostClassifier
@@ -384,6 +385,15 @@ class EstimatorsTests(SampleClassifierTestPluginBase):
                     accuracy, seeded_results[regressor], places=0,
                     msg='Accuracy of %s regressor was %f, but expected %f' % (
                         regressor, accuracy, seeded_results[regressor]))
+            # Similar conditional to the 'Ridge' regressor
+            # we see slight differences across platform builds (osx-arm)
+            # so relaxing tolerance to account for ~3e-5 precision difference
+            elif regressor == 'LinearSVR':
+                self.assertTrue(
+                    math.isclose(accuracy, seeded_results[regressor],
+                                 rel_tol=1e-4),
+                    msg='Accuracy of %s regressor was %f, but expected %f' %
+                        (regressor, accuracy, seeded_results[regressor]))
             else:
                 self.assertAlmostEqual(
                     accuracy, seeded_results[regressor], places=4,
@@ -540,6 +550,16 @@ class EstimatorsTests(SampleClassifierTestPluginBase):
                     mse, seeded_predict_results[regressor], places=4,
                     msg='Accuracy of %s regressor was %f, but expected %f' % (
                         regressor, mse, seeded_predict_results[regressor]))
+            # Similar conditional to the 'Ridge' regressor
+            # we see slight differences across platform builds (osx-arm)
+            # so relaxing tolerance to account for ~3e-5 precision difference
+            elif regressor == 'LinearSVR':
+                self.assertTrue(
+                    math.isclose(mse, seeded_predict_results[regressor],
+                                 rel_tol=1e-4),
+                    msg='Accuracy of %s regressor was %f, but expected %f' %
+                    (regressor, mse, seeded_predict_results[regressor])
+                )
             else:
                 self.assertAlmostEqual(
                     mse, seeded_predict_results[regressor],
