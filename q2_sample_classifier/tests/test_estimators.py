@@ -392,10 +392,8 @@ class EstimatorsTests(SampleClassifierTestPluginBase):
                 self.assertTrue(
                     math.isclose(accuracy, seeded_results[regressor],
                                  rel_tol=1e-4),
-                                 msg='Accuracy of %s regressor was %f, '
-                                     'but expected %f' %
-                                     (regressor, accuracy,
-                                      seeded_results[regressor]))
+                    msg='Accuracy of %s regressor was %f, but expected %f' %
+                        (regressor, accuracy, seeded_results[regressor]))
             else:
                 self.assertAlmostEqual(
                     accuracy, seeded_results[regressor], places=4,
@@ -559,10 +557,8 @@ class EstimatorsTests(SampleClassifierTestPluginBase):
                 self.assertTrue(
                     math.isclose(mse, seeded_predict_results[regressor],
                                  rel_tol=1e-4),
-                                 msg='Accuracy of %s regressor was %f, '
-                                     'but expected %f' %
-                                     (regressor, mse,
-                                      seeded_predict_results[regressor])
+                    msg='Accuracy of %s regressor was %f, but expected %f' %
+                    (regressor, mse, seeded_predict_results[regressor])
                 )
             else:
                 self.assertAlmostEqual(
